@@ -1,0 +1,19 @@
+I found that setting up mudicom to be very, very complicated. Hopefully this guide can help out!
+
+_Note_: This setup is just for Mac OS X. I have not set it up in other Operating Systems yet.
+
+### 1. Install Dependencies
+
+#### Python 2.7 
+
+This should be simple enough if you are using OS X's built in Python 2.7. However, most of us have Homebrew, so we actually have _two_ versions of Python 2.7 running on our system. This can cause issues later when attempting to perform the `import mudicom` line, so a workaround is the following (credit to [this website](http://vinllen.com/switch-python-version-and-solve-this-problemfatal-python-error-pythreadstate_get-no-current-thread/) for the clear explanation:
+
+1. Delete old python version by OS-X: 
+```
+sudo mv /System/Library/Frameworks/Python.framework/Versions/2.7 /System/Library/Frameworks/Python.framework/Versions/2.7_backup
+```
+_Note_: if you receive error `Operation not Permitted`, it is likely that your Mac's System Integrity Protection is on, so you'll need to reboot your computer, press ⌘+R during bootup, and open Terminal from `Utilities > Terminal`. Then, run the following in Terminal:
+```
+csrutil disable
+reboot 
+```
