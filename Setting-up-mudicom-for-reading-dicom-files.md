@@ -17,3 +17,16 @@ _Note_: if you receive error `Operation not Permitted`, it is likely that your M
 csrutil disable
 reboot 
 ```
+2. Move the new python: 
+```
+sudo mv /usr/local/Cellar/python/2.7.11/Frameworks/Python.framework/Versions/2.7 /System/Library/Frameworks/Python.framework/Versions/2.7
+```
+3. Setting group to wheel if needed: 
+```
+sudo chown -R root:wheel /System/Library/Frameworks/Python.framework/Versions/2.7
+```
+4. Updating the current link if needed: 
+```
+sudo rm /System/Library/Frameworks/Python.framework/Versions/Current
+sudo ln -s /System/Library/Frameworks/Python.framework/Versions/2.7 /System/Library/Frameworks/Python.framework/Versions/Current
+```
