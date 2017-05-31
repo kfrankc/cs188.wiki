@@ -30,3 +30,9 @@ sudo chown -R root:wheel /System/Library/Frameworks/Python.framework/Versions/2.
 sudo rm /System/Library/Frameworks/Python.framework/Versions/Current
 sudo ln -s /System/Library/Frameworks/Python.framework/Versions/2.7 /System/Library/Frameworks/Python.framework/Versions/Current
 ```
+
+#### dicom3tools
+
+1. Download `http://www.dclunie.com/dicom3tools/workinprogress/macexe/`
+2. Unzip
+3. Move `dciodvfy` to `/usr/local/bin/`
