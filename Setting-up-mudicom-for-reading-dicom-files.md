@@ -77,3 +77,5 @@ Lastly:
 $ make
 $ sudo make install
 ```
+
+_Note_: If you run into issues related to XML documents being empty while running `make`, make sure your WiFi connection is encrypted; open WiFi without username and password result in the XML error. If you have to connect to open WiFi, set up a VPN on your machine, and that will bypass any make errors.
