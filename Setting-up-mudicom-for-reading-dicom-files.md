@@ -45,8 +45,16 @@ These are pretty straightforward. Just follow their website's instructions to in
 
 Okay this is the hardest library to install. Here are the steps:
 
-1. Install CMAKE
+1. Install [CMAKE](https://cmake.org/download/)
 2. Install SWIG
+```
+$ wget http://prdownloads.sourceforge.net/swig/swig-3.0.2.tar.gz
+$ tar -zxvf swig-3.0.2.tar.gz
+$ cd swig-3.0.2
+$ ./configure
+$ make
+$ make install
+```
 3. Install GDCM
 Make sure to download the latest [GDCM version](https://sourceforge.net/projects/gdcm/files/gdcm%202.x/). Untar it by running `tar -zxvf gdcm-<insert your version>.tar.gz`.
 
