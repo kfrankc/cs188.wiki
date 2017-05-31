@@ -2,9 +2,9 @@ I found that setting up mudicom to be very, very complicated. Hopefully this gui
 
 _Note_: This setup is just for Mac OS X. I have not set it up in other Operating Systems yet.
 
-### 1. Install Dependencies
+## 1. Install Dependencies
 
-#### Python 2.7 
+### Python 2.7 
 
 This should be simple enough if you are using OS X's built in Python 2.7. However, most of us have Homebrew, so we actually have _two_ versions of Python 2.7 running on our system. This can cause issues later when attempting to perform the `import mudicom` line, so a workaround is the following (credit to [this website](http://vinllen.com/switch-python-version-and-solve-this-problemfatal-python-error-pythreadstate_get-no-current-thread/) for the clear explanation:
 
@@ -31,8 +31,12 @@ sudo rm /System/Library/Frameworks/Python.framework/Versions/Current
 sudo ln -s /System/Library/Frameworks/Python.framework/Versions/2.7 /System/Library/Frameworks/Python.framework/Versions/Current
 ```
 
-#### dicom3tools
+### dicom3tools
 
 1. Download `http://www.dclunie.com/dicom3tools/workinprogress/macexe/`
 2. Unzip
 3. Move `dciodvfy` to `/usr/local/bin/`
+
+### [numpy](http://www.numpy.org/), [PIL](https://github.com/python-pillow/Pillow), [Matplotlib](http://matplotlib.org/)
+
+These are pretty straightforward. Just follow their website's instructions to install. Most can be done with `pip`.
