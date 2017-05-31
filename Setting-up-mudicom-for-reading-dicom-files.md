@@ -79,3 +79,20 @@ $ sudo make install
 ```
 
 _Note_: If you run into issues related to XML documents being empty while running `make`, make sure your WiFi connection is encrypted; open WiFi without username and password result in the XML error. If you have to connect to open WiFi, set up a VPN on your machine, and that will bypass any make errors.
+
+## 2. mudicom Usage
+
+```python
+import mudicom
+mu = mudicom.load("mudicom/tests/dicoms/ex1.dcm")
+
+# creates image object
+img = mu.image
+# creates numpy object from image object
+img_np = img.numpy
+
+# using Pillow, saves DICOM image
+img.save_as_pil("ex1.jpg")
+# using matplotlib, saves DICOM image
+img.save_as_plt("ex1_2.jpg")
+```
