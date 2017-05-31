@@ -40,3 +40,32 @@ sudo ln -s /System/Library/Frameworks/Python.framework/Versions/2.7 /System/Libr
 ### [numpy](http://www.numpy.org/), [PIL](https://github.com/python-pillow/Pillow), [Matplotlib](http://matplotlib.org/)
 
 These are pretty straightforward. Just follow their website's instructions to install. Most can be done with `pip`.
+
+### GDCM (DUH DUH DUH!)
+
+Okay this is the hardest library to install. Here are the steps:
+
+1. Install CMAKE
+2. Install SWIG
+3. Install GDCM
+Make sure to download the latest [GDCM version](https://sourceforge.net/projects/gdcm/files/gdcm%202.x/). Untar it by running `tar -zxvf gdcm-<insert your version>.tar.gz`.
+
+From here on, follow pretty much the guide on mudicom's README. You'll want a separate build folder. So above your gdcm folder:
+```
+$ mkdir gdcm-build
+$ cd gdcm
+$ rm CMakeCache.txt
+$ cd ../gdcm-build
+$ cmake ../gdcm-<insert your version> -DCMAKE_C_FLAGS=-fPIC -DCMAKE_CXX_FLAGS=-fPIC -DGDCM_WRAP_PYTHON=ON
+```
+
+Next, make sure that you have `llvm` installed.
+```
+$ brew install llvm --with-clang -stdlib=libc++
+```
+
+Lastly:
+```
+$ make
+$ sudo make install
+```
