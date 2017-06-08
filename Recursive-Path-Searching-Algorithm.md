@@ -40,7 +40,18 @@ if ((r_offset == 0 and c_offset == 0) or (new_r >= rowMax - 1) or (new_c >= colM
 
 ### calling find_path
 
-In order to ensure that we find **all** paths in the skeletonization. We run `find_path` continuously until it returns an empty list of paths, which indicate there are no more paths left to be found. 
+In order to ensure that we find **all** paths in the skeletonization. We run `find_path` continuously until it returns an empty list of paths, which indicate there are no more paths left to be found.
 
+In order to better visualize the lines, we use the following set of code snippet:
 
-
+```python
+# visualize list on top of original file
+I = np.dstack([im, im, im])
+for path in path_list:
+	color = [randint(0,1), randint(0,1), randint(0,1)]
+	for tup in path:
+		I[tup[0], tup[1], :] = color
+plt.imshow(I, interpolation='nearest')
+plt.pause(0)
+plt.draw()
+```
