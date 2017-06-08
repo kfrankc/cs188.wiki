@@ -22,6 +22,22 @@ This recursive function has the following definition: `def search(search_list, i
 * `r` is the current row value
 * `c` is the current column value
 
+Inside the function, we perform the following:
+
+1. Generate a 3x3 pixel matrix, with `(r, c)` as the center.
+2. Find the appropriate `(new_r, new_c)` by examining the neighboring white pixels near `(r, c)`.
+3. Clearing the current 3x3 pixel matrix area on the img; this prevents us from circular searching
+4. Appending `(new_r, new_c)` to our `search_list`
+5. Recursively calling `search(search_list, img, new_r, new_c)` and returning that result
+
+Our stopping condition is as follows:
+
+```python
+# stopping condition: offsets are zero OR goes out of bound
+if ((r_offset == 0 and c_offset == 0) or (new_r >= rowMax - 1) or (new_c >= colMax - 1)):
+   return search_list
+```
+
 
 
 
