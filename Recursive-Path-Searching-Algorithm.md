@@ -38,6 +38,9 @@ if ((r_offset == 0 and c_offset == 0) or (new_r >= rowMax - 1) or (new_c >= colM
    return search_list
 ```
 
+### calling find_path
+
+In order to ensure that we find **all** paths in the skeletonization. We run `find_path` continuously until it returns an empty list of paths, which indicate there are no more paths left to be found. 
 
 
 
